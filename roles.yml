@@ -1,0 +1,13 @@
+---
+# The roles of the fleet, each the repository github.com/zapotocnylubos/ansible-role-<name>, cloned into roles/<name>.
+# In the order a fleet change is released: a role comes after the roles it uses.
+roles:
+  - baseline
+  - docker
+  - compose-app
+  - backup
+  - monitoring
+  - pangolin
+  - headscale
+  - sni-router
+  - internal-proxy

@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Copies the files in files/ into each role, at the same path, and shows what changed. A role whose copy has
+# uncommitted changes of its own is skipped, and nothing is written through a link or outside the role. It commits
+# nothing: commit each role's change yourself, and release none for it.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+names=$(bin/roles "$@")
+failed=0
+for name in $names; do
+  role=roles/$name
+  [ -d "$role/.git" ] || { echo "$name: not cloned, run bin/pull" >&2; failed=1; continue; }
+  root=$(realpath "$role")
+  while IFS= read -r -d '' path; do
+    path=${path#./}
+    target=$role/$path
+    if [ -n "$(git -C "$role" status --porcelain -- "$path")" ] && ! cmp --silent "files/$path" "$target"; then
+      echo "$name: $path has uncommitted changes of its own, skipped" >&2; failed=1; continue
+    fi
+    mkdir -p "$(dirname "$target")"
+    case "$(realpath "$(dirname "$target")")/" in
+      "$root"/*) ;;
+      *) echo "$name: $path would be written outside the role, skipped" >&2; failed=1; continue ;;
+    esac
+    cp --remove-destination "files/$path" "$target"
+  done < <(cd files && find . -type f -print0)
+  git -C "$role" status --short
+done
+exit $failed

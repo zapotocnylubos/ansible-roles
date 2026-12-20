@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Clones the roles missing from roles/ and fast-forwards the others to their remote, refusing to touch a role with
+# changes of its own. Over SSH; over HTTPS in CI or with ROLES_HTTPS=1. Fails when any role was not brought up to date.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [ -n "${CI:-}${ROLES_HTTPS:-}" ]; then base=https://github.com/; else base=git@github.com:; fi
+names=$(bin/roles "$@")
+mkdir -p roles
+failed=0
+for name in $names; do
+  dir=roles/$name
+  if [ -e "$dir" ] && [ ! -d "$dir/.git" ]; then
+    echo "$name: $dir exists but is not a clone" >&2; failed=1
+  elif [ ! -e "$dir" ]; then
+    if git clone --quiet "${base}zapotocnylubos/ansible-role-$name.git" "$dir"; then echo "$name: cloned"
+    else echo "$name: not cloned" >&2; failed=1; fi
+  elif [ -n "$(git -C "$dir" status --porcelain)" ]; then
+    echo "$name: has changes of its own, not pulled" >&2; failed=1
+  elif [ "$(git -C "$dir" symbolic-ref -q --short HEAD || true)" != main ]; then
+    echo "$name: not on main, not pulled" >&2; failed=1
+  elif git -C "$dir" pull --quiet --ff-only; then
+    echo "$name: $(git -C "$dir" log -1 --format='%h %s')"
+  else
+    echo "$name: not fast-forwarded" >&2; failed=1
+  fi
+done
+exit $failed

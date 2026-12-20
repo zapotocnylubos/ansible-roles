@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Runs a shell command in each role's directory and reports the ones it failed in:
+#   bin/each 'git status --short'
+#   ROLES="pangolin headscale" bin/each '.venv/bin/ansible-lint'
+set -uo pipefail
+cd "$(dirname "$0")/.." || exit 2
+[ $# -eq 1 ] || { echo "usage: bin/each '<command>'" >&2; exit 2; }
+names=$(bin/roles) || exit 2
+failed=()
+for name in $names; do
+  [ -d "roles/$name" ] || { echo "== $name: not cloned, run bin/pull" >&2; failed+=("$name"); continue; }
+  echo "== $name"
+  (cd "roles/$name" && bash -c "$1") || failed+=("$name")
+done
+[ ${#failed[@]} -eq 0 ] || { echo "failed in: ${failed[*]}" >&2; exit 1; }

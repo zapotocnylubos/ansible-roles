@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Prints the roles of roles.yml, one per line; with names given, or in ROLES, only those, refusing one not listed.
+# Every script picks its roles through this: bin/pull pangolin headscale, or ROLES="pangolin headscale" bin/pull.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+all=$(sed -n 's/^  - \([a-z0-9-]*\)$/\1/p' roles.yml)
+# shellcheck disable=SC2086
+if [ $# -eq 0 ] && [ -n "${ROLES:-}" ]; then set -- $ROLES; fi
+if [ $# -eq 0 ]; then echo "$all"; exit 0; fi
+for name in "$@"; do
+  grep -qxF -- "$name" <<<"$all" || { echo "not in roles.yml: $name" >&2; exit 1; }
+done
+printf '%s\n' "$@"

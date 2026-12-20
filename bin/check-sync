@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Fails when a role's copy of a file in files/ differs from it, is missing or is a link. A file removed from files/ is
+# not looked for: remove the roles' copies in the same change.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+names=$(bin/roles "$@")
+mapfile -d '' paths < <(cd files && find . -type f -print0 | sort -z)
+[ ${#paths[@]} -gt 0 ] || { echo "files/ is empty" >&2; exit 1; }
+drift=0
+for name in $names; do
+  for path in "${paths[@]}"; do
+    path=${path#./}
+    if [ -L "roles/$name/$path" ] || ! cmp --silent "files/$path" "roles/$name/$path"; then
+      echo "$name: $path differs from files/$path" >&2; drift=1
+    fi
+  done
+done
+[ $drift -eq 0 ] && echo "every role matches files/"
+exit $drift
