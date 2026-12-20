@@ -31,8 +31,7 @@ Work in `roles/<name>` and follow `files/AGENTS.md` through to its release.
 1. Write down what changes in each role, and why, before changing any.
 2. Role by role, in the order of `roles.yml`: move it to the new releases of the roles it uses, make the change, lint,
    test, review and release it, as `files/AGENTS.md` says. `bin/each` runs a check across them, such as
-   `bin/each '.venv/bin/yamllint . && .venv/bin/ansible-lint'` after `bin/each bin/setup`; read each role's
-   `molecule/default/molecule.yml` before running its Molecule.
+   `bin/each '.venv/bin/yamllint . && .venv/bin/ansible-lint'` after `bin/each bin/setup`.
 3. When roles combine differently, test them together end to end once each is released.
 
 ## A change to the shared files
