@@ -10,8 +10,8 @@ its rules.
 - `roles.yml`: the roles, in the order a fleet change is released.
 - `roles/<name>`: each role's own repository, cloned by `bin/pull`, and the only working copy of it to use. Not part
   of this repository: a role is committed, tested and released in its own.
-- `files/`: files every role carries at the same path. `bin/sync` copies them into the roles, and CI fails when a
-  role's copy differs.
+- `files/`: files every role carries at the same path, only ones Renovate never edits (it updates the lock files and
+  workflows in each role). `bin/sync` copies them into the roles, and CI fails when a role's copy differs.
 - `bin/`: `pull`, `each`, `sync`, `check-sync` and `roles`; each says what it does at its top. Each takes role names
   as arguments, or in `ROLES`, and all roles without.
 - `CLAUDE.local.md`, not committed: notes for this machine.
