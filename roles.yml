@@ -5,6 +5,7 @@ roles:
   - baseline
   - docker
   - compose-app
+  - identity
   - backup
   - monitoring
   - pangolin
