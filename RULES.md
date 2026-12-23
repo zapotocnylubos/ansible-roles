@@ -116,10 +116,11 @@ without a release or a CHANGELOG entry, and go out with the next one.
 2. For a risky change, an independent review of the diff before the tag: by someone who did not write it, or for an
    agent, a separate session or subagent given the diff and these rules but not its author's reasoning. Risky is a
    change that moves or deletes state, touches SSH, the firewall, sign-in, secrets or what is reachable from outside,
-   or is a major version. Any other change needs none.
+   or one a user must act on. Any other change needs none.
 3. CI green on the commit to be tagged or, when it changes only Markdown, which CI skips, on the last one before it that
    changes more.
-4. An annotated tag `vX.Y.Z` on that commit, pushed; the release workflow publishes it. A fix is a patch, a feature or
-   a changed default a minor, a change a user must act on a major, with the steps in the CHANGELOG.
+4. An annotated tag `vX.Y.Z` on that commit, pushed; the release workflow publishes it. A fix is a patch; a
+   feature, a changed default or a change a user must act on is a minor, the last with its steps in the CHANGELOG. Roles
+   stay on 1.x.
 5. In a fleet change, roles release in the order of the workspace's `roles.yml`: a role after those it uses, and moved
    to their new releases before its own is tested.
