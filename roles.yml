@@ -12,3 +12,4 @@ roles:
   - headscale
   - sni-router
   - internal-proxy
+  - agentic
