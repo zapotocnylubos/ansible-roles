@@ -1,2 +1,2 @@
 @AGENTS.md
-@files/AGENTS.md
+@RULES.md

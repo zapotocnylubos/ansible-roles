@@ -16,7 +16,7 @@ bin/sync && bin/check-sync                # copy files/ into every role, and che
 ```
 
 How to work here, for people and agents alike, is in [`AGENTS.md`](AGENTS.md); the rules every role follows are in
-[`files/AGENTS.md`](files/AGENTS.md), which every role carries.
+[`RULES.md`](RULES.md), which each role links to.
 
 ## License
 
