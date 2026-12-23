@@ -15,7 +15,7 @@ own, never in passing inside another change.
 - Every Molecule scenario runs its hosts as containers (privileged, with Docker inside where the role needs it), so it
   needs Docker and changes nothing on the machine it runs on beyond its own containers, networks and volumes.
 - CI (`.github/workflows/ci.yml`): a lint job and a Molecule job on a pinned Ubuntu runner, actions pinned by commit
-  with the version in a comment. `release.yml` publishes a pushed tag.
+  with the version in a comment. A push that changes only Markdown skips it. `release.yml` publishes a pushed tag.
 - Scripts of the role's own live in `bin/`.
 
 ## Commits
@@ -117,7 +117,8 @@ without a release or a CHANGELOG entry, and go out with the next one.
    agent, a separate session or subagent given the diff and these rules but not its author's reasoning. Risky is a
    change that moves or deletes state, touches SSH, the firewall, sign-in, secrets or what is reachable from outside,
    or is a major version. Any other change needs none.
-3. CI green on the exact commit to be tagged.
+3. CI green on the commit to be tagged or, when it changes only Markdown, which CI skips, on the last one before it that
+   changes more.
 4. An annotated tag `vX.Y.Z` on that commit, pushed; the release workflow publishes it. A fix is a patch, a feature or
    a changed default a minor, a change a user must act on a major, with the steps in the CHANGELOG.
 5. In a fleet change, roles release in the order of the workspace's `roles.yml`: a role after those it uses, and moved
