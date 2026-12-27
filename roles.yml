@@ -6,6 +6,7 @@ roles:
   - docker
   - compose-app
   - identity
+  - registry
   - backup
   - monitoring
   - pangolin
