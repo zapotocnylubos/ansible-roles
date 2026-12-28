@@ -8,6 +8,7 @@ roles:
   - identity
   - registry
   - errors
+  - ntfy
   - backup
   - monitoring
   - pangolin
