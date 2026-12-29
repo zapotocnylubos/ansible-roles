@@ -9,6 +9,7 @@ roles:
   - registry
   - errors
   - ntfy
+  - passwords
   - backup
   - monitoring
   - pangolin
