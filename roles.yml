@@ -17,3 +17,4 @@ roles:
   - internal-proxy
   - agentic
   - github-runner
+  - drift
