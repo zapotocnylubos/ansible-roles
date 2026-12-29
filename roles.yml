@@ -16,3 +16,4 @@ roles:
   - sni-router
   - internal-proxy
   - agentic
+  - github-runner
